@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Charity Gathoni</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0b111e;
+            --text-main: #ffffff;
+            --text-muted: #d1d5db;
+            --neon-green: #00ff55;
+            --cyan-btn: #00e5ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === NAVIGATION BAR === */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            position: relative;
+            z-index: 100;
+            background: rgba(11, 17, 30, 0.85);
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--text-main);
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a.active, nav a:hover {
+            color: var(--neon-green);
+        }
+
+        /* === ABOUT SECTION WITH BACKGROUND IMAGE === */
+        .about-section {
+            position: relative;
+            flex: 1;
+            min-height: calc(100vh - 92px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 8%;
+
+            /* BACKGROUND IMAGE */
+            background-image: url('images/background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Dark overlay so text is readable over the image */
+        .about-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(11, 17, 30, 0.82);
+            z-index: 1;
+        }
+
+        /* Frosted glass content card */
+        .about-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(19, 28, 46, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 85, 0.25);
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 900px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(0, 255, 85, 0.08);
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        .about-content strong {
+            color: var(--text-main);
+        }
+
+        .education-highlight {
+            margin-top: 30px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .education-highlight h3 {
+            color: var(--cyan-btn);
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+
+        .education-highlight ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .education-highlight li {
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.98rem;
+        }
+
+        .education-highlight li i {
+            color: var(--neon-green);
+            width: 20px;
+            text-align: center;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 968px) {
+            .hamburger {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 85px;
+                left: -100%;
+                flex-direction: column;
+                background-color: #0f172a;
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+                gap: 20px;
+                transition: 0.4s ease;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.5);
+                z-index: 99;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            .about-section {
+                padding: 30px 5%;
+                background-attachment: scroll;
+            }
+
+            .about-content {
+                padding: 30px 22px;
+            }
+
+            .about-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <a href="index.html" class="logo">Portfolio.</a>
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html" class="active">About & Projects</a>
+            <a href="services.html">Services</a>
+            <a href="skills.html">Skills & References</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section">
+        <div class="about-content">
+            <h2>About Me</h2>
+
+            <p>
+                Hello! I am <strong>Charity Gathoni Kabugi</strong>, a dedicated and highly skilled educator specializing in teaching <strong>Kiswahili and History</strong>. With a deep passion for language and cultural heritage, I strive to create a dynamic, engaging, and inclusive classroom environment where every student feels empowered to learn and grow.
+            </p>
+
+            <p>
+                Over the years, my teaching journey has allowed me to work with diverse groups of learners. At <strong>St. Gabriel School</strong> and <strong>Ronen's School</strong>, I successfully developed curriculum materials, implemented effective classroom management strategies, and facilitated interactive Kiswahili lessons that improved student comprehension and performance.
+            </p>
+
+            <p>
+                I believe that education is not just about passing exams, but about building confidence and strong communication skills. My goal is to continue contributing to a progressive school environment where I can leverage my expertise to inspire the next generation.
+            </p>
+
+            <div class="education-highlight">
+                <h3>Academic Background</h3>
+                <ul>
+                    <li><i class="fas fa-graduation-cap"></i> <strong>Moi University:</strong> Bachelor of Arts with Education (Kiswahili and History)</li>
+                    <li><i class="fas fa-school"></i> <strong>Bavuni Secondary School:</strong> High School Diploma</li>
+                    <li><i class="fas fa-book"></i> <strong>Nakuru Workers Primary School:</strong> Primary School Certificate</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT FOR HAMBURGER MENU -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+    </script>
+
+</body>
+</html>

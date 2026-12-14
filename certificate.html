@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate | Charity Gathoni</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === BASE RESET === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e5e7eb;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* === BACK TO PORTFOLIO BUTTON === */
+        .back-btn {
+            position: fixed;
+            top: 25px;
+            left: 25px;
+            background-color: #0b111e;
+            color: #00ff55;
+            border: 2px solid #00ff55;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .back-btn:hover {
+            background-color: #00ff55;
+            color: #0b111e;
+            transform: translateY(-2px);
+        }
+
+        /* === CERTIFICATE DESIGN === */
+        .certificate-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 900px;
+            padding: 60px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 12px solid #0b111e;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Neon Green Decorative Inner Border */
+        .certificate-container::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 2px solid #00ff55;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Background watermark logo */
+        .watermark {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 18rem;
+            color: rgba(11, 17, 30, 0.03);
+            z-index: 1;
+        }
+
+        .cert-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cert-icon {
+            font-size: 3.5rem;
+            color: #00ff55;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(0, 255, 85, 0.3);
+        }
+
+        .cert-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: #0b111e;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .cert-subtitle {
+            font-size: 1.1rem;
+            color: #555;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+        }
+
+        .cert-text {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .cert-name {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: #0b111e;
+            margin: 15px 0;
+            border-bottom: 2px solid #00ff55;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .cert-description {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+        }
+
+        /* Signature layout */
+        .signatures {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 20px;
+            padding: 0 50px;
+        }
+
+        .sig-box {
+            text-align: center;
+            width: 220px;
+        }
+
+        .sig-line {
+            width: 100%;
+            height: 2px;
+            background-color: #333;
+            margin-bottom: 10px;
+        }
+
+        .sig-name {
+            font-weight: 600;
+            color: #0b111e;
+            font-size: 1.1rem;
+        }
+
+        .sig-title {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        /* === DOWNLOAD BUTTON === */
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #0b111e;
+            color: #00ff55;
+            border: 2px solid #00ff55;
+            padding: 15px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            z-index: 99;
+        }
+
+        .download-btn:hover {
+            background-color: #00ff55;
+            color: #0b111e;
+            transform: translateY(-3px);
+        }
+
+        /* === PRINT SETTINGS === */
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+            }
+            .certificate-container {
+                box-shadow: none;
+                width: 100%;
+                max-width: 100%;
+                border-width: 15px;
+                height: 100vh;
+                border-radius: 0;
+            }
+            .download-btn,
+            .back-btn {
+                display: none !important;
+            }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .cert-title { font-size: 1.8rem; }
+            .cert-name { font-size: 2rem; }
+            .signatures { flex-direction: column; gap: 40px; align-items: center; }
+            .certificate-container { padding: 30px; }
+            .cert-description { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BACK TO PORTFOLIO BUTTON (goes to return.html) -->
+    <a href="return.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Portfolio
+    </a>
+
+    <!-- DOWNLOAD BUTTON -->
+    <button class="download-btn" onclick="window.print()">
+        <i class="fas fa-download"></i> Save as PDF
+    </button>
+
+    <!-- THE CERTIFICATE DOCUMENT -->
+    <div class="certificate-container">
+        <i class="fas fa-graduation-cap watermark"></i>
+
+        <div class="cert-content">
+            <i class="fas fa-award cert-icon"></i>
+            
+            <h1 class="cert-title">Certificate of Excellence</h1>
+            <p class="cert-subtitle">Professional Teaching Competence</p>
+            
+            <p class="cert-text">This is to certify that</p>
+            
+            <h2 class="cert-name">Charity Gathoni Kabugi</h2>
+            
+            <p class="cert-description">
+                Has successfully completed the requirements for a Bachelor of Arts with Education (Kiswahili and History) from Moi University, and has demonstrated exceptional dedication, pedagogical skill, and commitment to student success in the field of education.
+            </p>
+
+            <div class="signatures">
+                <div class="sig-box">
+                    <div class="sig-line"></div>
+                    <p class="sig-name">Dean of Education</p>
+                    <p class="sig-title">Moi University</p>
+                </div>
+                <div class="sig-box">
+                    <div class="sig-line"></div>
+                    <p class="sig-name">TSC Representative</p>
+                    <p class="sig-title">Teachers Service Commission</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Charity Gathoni</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg-color: #0b111e; --text-main: #ffffff; --text-muted: #a0aab2; --neon-green: #00ff55; --card-bg: #131c2e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; overflow-x: hidden; display: flex; flex-direction: column; }
+        
+        header { display: flex; justify-content: space-between; align-items: center; padding: 30px 8%; position: relative; z-index: 100; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-main); text-decoration: none; }
+        .hamburger { display: none; cursor: pointer; font-size: 1.8rem; color: var(--text-main); }
+        nav { display: flex; gap: 30px; }
+        nav a { text-decoration: none; color: var(--text-main); font-size: 0.9rem; font-weight: 600; transition: color 0.3s ease; }
+        nav a.active, nav a:hover { color: var(--neon-green); }
+
+        .services-section { padding: 40px 8% 80px 8%; flex: 1; }
+        .section-title { font-size: 2.5rem; color: var(--neon-green); text-transform: uppercase; font-weight: 800; margin-bottom: 10px; text-align: center; }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 60px; font-size: 1.1rem; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        .service-card { background-color: var(--card-bg); border-left: 4px solid transparent; border-radius: 10px; padding: 30px; display: flex; gap: 20px; align-items: flex-start; transition: 0.3s; }
+        .service-card:hover { border-left-color: var(--neon-green); background-color: #18243b; transform: translateX(10px); }
+        .service-number { font-size: 2rem; font-weight: 800; color: rgba(255, 255, 255, 0.1); transition: 0.3s; line-height: 1; }
+        .service-card:hover .service-number { color: var(--neon-green); }
+        .service-content h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .service-content p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+
+        @media (max-width: 968px) {
+            .hamburger { display: block; }
+            nav { position: absolute; top: 85px; left: -100%; flex-direction: column; background-color: #0f172a; width: 100%; text-align: center; padding: 20px 0; gap: 20px; transition: 0.4s ease; box-shadow: 0 10px 15px rgba(0,0,0,0.5); z-index: 99; }
+            nav.active { left: 0; }
+            .section-title { font-size: 2rem; }
+            .services-section { padding: 20px 5% 50px 5%; }
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card:hover { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Portfolio.</a>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About & Projects</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="skills.html">Skills & References</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="services-section">
+        <h2 class="section-title">What I Offer</h2>
+        <p class="section-subtitle">Comprehensive educational services tailored for student success.</p>
+        <div class="services-grid">
+            <div class="service-card"><div class="service-number">01</div><div class="service-content"><h3>Kiswahili Language Instruction</h3><p>Delivering engaging and comprehensive Kiswahili lessons to various grade levels, focusing on grammar, literature, and fluent spoken communication.</p></div></div>
+            <div class="service-card"><div class="service-number">02</div><div class="service-content"><h3>History & Cultural Education</h3><p>Educating students on historical events and cultural heritage, helping them understand the past to better navigate the present.</p></div></div>
+            <div class="service-card"><div class="service-number">03</div><div class="service-content"><h3>Curriculum Development</h3><p>Actively participating in the design and enhancement of school curriculums to ensure they meet modern educational standards and student needs.</p></div></div>
+            <div class="service-card"><div class="service-number">04</div><div class="service-content"><h3>Educational Material Creation</h3><p>Designing custom, interactive educational resources and materials that make learning Kiswahili and History more relatable and effective.</p></div></div>
+            <div class="service-card"><div class="service-number">05</div><div class="service-content"><h3>Classroom Management</h3><p>Fostering a structured, safe, and positive classroom environment that encourages active participation and minimizes disruptions.</p></div></div>
+            <div class="service-card"><div class="service-number">06</div><div class="service-content"><h3>Student Mentorship & Support</h3><p>Providing one-on-one guidance and developing targeted classroom strategies to assist students who need extra help in improving their comprehension.</p></div></div>
+        </div>
+    </section>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+    </script>
+</body>
+</html>

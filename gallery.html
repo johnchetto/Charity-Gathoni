@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Charity Gathoni</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b111e;
+            --text-main: #ffffff;
+            --text-muted: #a0aab2;
+            --neon-green: #00ff55;
+            --cyan-btn: #00e5ff;
+            --card-bg: #131c2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === NAVIGATION BAR === */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--text-main);
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a.active, nav a:hover {
+            color: var(--neon-green);
+        }
+
+        /* === GALLERY SECTION === */
+        .gallery-section {
+            padding: 40px 8% 80px 8%;
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* === FILTER BUTTONS === */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 45px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            color: var(--text-main);
+            border: 2px solid rgba(0, 255, 85, 0.4);
+            padding: 8px 22px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--neon-green);
+            color: #000;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(0, 255, 85, 0.4);
+        }
+
+        /* === GALLERY GRID === */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 280px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: var(--card-bg);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            border-color: var(--neon-green);
+            box-shadow: 0 10px 25px rgba(0, 255, 85, 0.25);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.12);
+        }
+
+        /* === IMAGE OVERLAY === */
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11, 17, 30, 0.92) 15%, rgba(11, 17, 30, 0.35) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 22px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            transform: translateY(12px);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.85rem;
+            color: var(--neon-green);
+            font-weight: 600;
+            transform: translateY(12px);
+            transition: transform 0.3s ease 0.05s;
+        }
+
+        .gallery-item:hover .gallery-overlay h3,
+        .gallery-item:hover .gallery-overlay p {
+            transform: translateY(0);
+        }
+
+        .zoom-icon {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 255, 85, 0.15);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1rem;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .zoom-icon {
+            transform: scale(1);
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 12px var(--neon-green);
+        }
+
+        /* === LIGHTBOX MODAL === */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 15, 0.92);
+            backdrop-filter: blur(6px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 30px;
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 75vh;
+            border-radius: 12px;
+            border: 3px solid var(--neon-green);
+            box-shadow: 0 0 35px rgba(0, 255, 85, 0.35);
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            margin-top: 16px;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            font-size: 2rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+
+        .lightbox-close:hover {
+            color: var(--neon-green);
+            transform: scale(1.15);
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 968px) {
+            .hamburger {
+                display: block;
+            }
+
+            nav {
+                position: absolute;
+                top: 85px;
+                left: -100%;
+                flex-direction: column;
+                background-color: #0f172a;
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+                gap: 20px;
+                transition: 0.4s ease;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.5);
+                z-index: 99;
+            }
+
+            nav.active {
+                left: 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .gallery-section {
+                padding: 20px 5% 50px 5%;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <a href="index.html" class="logo">Portfolio.</a>
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About & Projects</a>
+            <a href="services.html">Services</a>
+            <a href="skills.html">Skills & References</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery-section">
+        <h2 class="section-title">My Gallery</h2>
+        <p class="section-subtitle">A glimpse into my educational journey, classroom moments, and mentorship.</p>
+
+        <!-- Category Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+            <button class="filter-btn" onclick="filterGallery('classroom', this)">Classroom</button>
+            <button class="filter-btn" onclick="filterGallery('events', this)">School Events</button>
+            <button class="filter-btn" onclick="filterGallery('mentorship', this)">Mentorship</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="galleryGrid">
+
+            <!-- Item 1 (uses images/gallery1.jpg) -->
+            <div class="gallery-item" data-category="classroom" onclick="openLightbox('images/gallery1.jpg', 'Interactive Kiswahili Lesson')">
+                <img src="images/gallery1.jpg" alt="Classroom teaching">
+                <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                <div class="gallery-overlay">
+                    <h3>Interactive Kiswahili Lesson</h3>
+                    <p>Classroom</p>
+                </div>
+            </div>
+
+            <!-- Item 2 (uses images/gallery2.jpg) -->
+            <div class="gallery-item" data-category="events" onclick="openLightbox('images/gallery2.jpg', 'School Academic Activity')">
+                <img src="images/gallery2.jpg" alt="Students learning">
+                <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                <div class="gallery-overlay">
+                    <h3>School Academic Activity</h3>
+                    <p>School Events</p>
+                </div>
+            </div>
+
+            <!-- Item 3 (uses images/gallery1.jpg) -->
+            <div class="gallery-item" data-category="mentorship" onclick="openLightbox('images/gallery1.jpg', 'Guiding Student Comprehension')">
+                <img src="images/gallery1.jpg" alt="Student mentorship">
+                <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                <div class="gallery-overlay">
+                    <h3>Guiding Student Comprehension</h3>
+                    <p>Mentorship</p>
+                </div>
+            </div>
+
+            <!-- Item 4 (uses images/gallery2.jpg) -->
+            <div class="gallery-item" data-category="classroom" onclick="openLightbox('images/gallery2.jpg', 'Language & Culture Discussion')">
+                <img src="images/gallery2.jpg" alt="History and culture class">
+                <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
+                <div class="gallery-overlay">
+                    <h3>Language & Culture Discussion</h3>
+                    <p>Classroom</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LIGHTBOX MODAL -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+        <img id="lightbox-img" src="" alt="Preview">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Hamburger menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+
+        // 2. Filter gallery items
+        function filterGallery(category, btnElement) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            const items = document.querySelectorAll('.gallery-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Open Lightbox
+        function openLightbox(imageSrc, captionText) {
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+
+            img.src = imageSrc;
+            caption.textContent = captionText;
+            lightbox.classList.add('active');
+        }
+
+        // 4. Close Lightbox
+        function closeLightbox(event) {
+            if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
+                document.getElementById('lightbox').classList.remove('active');
+            }
+        }
+
+        // Close with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('lightbox').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

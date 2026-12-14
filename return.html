@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Returning to Portfolio | Charity Gathoni</title>
+    
+    <!-- Auto-redirect to index.html after 2 seconds -->
+    <meta http-equiv="refresh" content="2;url=index.html">
+
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0b111e;
+            --text-main: #ffffff;
+            --text-muted: #a0aab2;
+            --neon-green: #00ff55;
+            --cyan-btn: #00e5ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .return-card {
+            background: #131c2e;
+            border: 2px solid rgba(0, 255, 85, 0.35);
+            box-shadow: 0 0 30px rgba(0, 255, 85, 0.15);
+            border-radius: 20px;
+            padding: 45px 35px;
+            max-width: 480px;
+            width: 100%;
+        }
+
+        .return-icon {
+            font-size: 2.8rem;
+            color: var(--neon-green);
+            margin-bottom: 18px;
+            animation: pulse 1.4s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.12); opacity: 0.8; }
+        }
+
+        .return-card h1 {
+            font-size: 1.6rem;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .return-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .countdown {
+            color: var(--text-main);
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .countdown span {
+            color: var(--cyan-btn);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--cyan-btn);
+            color: #000;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 18px rgba(0, 229, 255, 0.45);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="return-card">
+        <div class="return-icon">
+            <i class="fas fa-house-circle-check"></i>
+        </div>
+        <h1>Thank You for Viewing</h1>
+        <p>You will be redirected back to Charity Gathoni's Home portfolio shortly.</p>
+        
+        <p class="countdown">Redirecting in <span id="timer">2</span> seconds...</p>
+
+        <a href="index.html" class="btn-home">
+            <i class="fas fa-arrow-left"></i> Go Back to Home Now
+        </a>
+    </div>
+
+    <script>
+        // Countdown timer that syncs with the 2-second redirect
+        let seconds = 2;
+        const timerEl = document.getElementById('timer');
+
+        const interval = setInterval(() => {
+            seconds--;
+            if (seconds >= 0 && timerEl) {
+                timerEl.textContent = seconds;
+            }
+            if (seconds <= 0) {
+                clearInterval(interval);
+                window.location.href = 'index.html';
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>

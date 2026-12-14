@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | Charity Gathoni</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --bg-color: #0b111e; --text-main: #ffffff; --text-muted: #a0aab2; --neon-green: #00ff55; --card-bg: #131c2e; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); min-height: 100vh; overflow-x: hidden; display: flex; flex-direction: column; }
+        
+        header { display: flex; justify-content: space-between; align-items: center; padding: 30px 8%; position: relative; z-index: 100; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--text-main); text-decoration: none; }
+        .hamburger { display: none; cursor: pointer; font-size: 1.8rem; color: var(--text-main); }
+        nav { display: flex; gap: 30px; }
+        nav a { text-decoration: none; color: var(--text-main); font-size: 0.9rem; font-weight: 600; transition: color 0.3s ease; }
+        nav a.active, nav a:hover { color: var(--neon-green); }
+
+        .skills-section { padding: 40px 8% 80px 8%; flex: 1; }
+        .section-title { font-size: 2.5rem; color: var(--neon-green); text-transform: uppercase; font-weight: 800; margin-bottom: 10px; text-align: center; }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 60px; font-size: 1.1rem; }
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .skill-card { background-color: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 15px; padding: 30px; transition: 0.3s; }
+        .skill-card:hover { transform: translateY(-10px); border-color: var(--neon-green); box-shadow: 0 10px 30px rgba(0, 255, 85, 0.15); }
+        .skill-icon { font-size: 2.5rem; color: var(--neon-green); margin-bottom: 20px; }
+        .skill-card h3 { font-size: 1.3rem; margin-bottom: 15px; }
+        .skill-card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .skill-tags span { background: rgba(0, 255, 85, 0.1); color: var(--neon-green); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; border: 1px solid rgba(0, 255, 85, 0.3); }
+
+        @media (max-width: 968px) {
+            .hamburger { display: block; }
+            nav { position: absolute; top: 85px; left: -100%; flex-direction: column; background-color: #0f172a; width: 100%; text-align: center; padding: 20px 0; gap: 20px; transition: 0.4s ease; box-shadow: 0 10px 15px rgba(0,0,0,0.5); z-index: 99; }
+            nav.active { left: 0; }
+            .section-title { font-size: 2rem; }
+            .skills-section { padding: 20px 5% 50px 5%; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Portfolio.</a>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About & Projects</a>
+            <a href="services.html">Services</a>
+            <a href="skills.html" class="active">Skills & References</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="skills-section">
+        <h2 class="section-title">My Expertise</h2>
+        <p class="section-subtitle">A breakdown of my professional teaching capabilities and core strengths.</p>
+        <div class="skills-grid">
+            <div class="skill-card"><div class="skill-icon"><i class="fas fa-language"></i></div><h3>Kiswahili Language</h3><p>Highly competent in the Kiswahili language, excelling in both written and spoken communication. Capable of teaching complex grammar, literature, and composition effectively.</p><div class="skill-tags"><span>Written & Spoken</span><span>Literature</span><span>Grammar</span></div></div>
+            <div class="skill-card"><div class="skill-icon"><i class="fas fa-chalkboard-teacher"></i></div><h3>Classroom Management</h3><p>Skilled in creating a positive, structured, and engaging learning environment. Adept at maintaining discipline while encouraging active student participation.</p><div class="skill-tags"><span>Student Engagement</span><span>Discipline</span><span>Inclusivity</span></div></div>
+            <div class="skill-card"><div class="skill-icon"><i class="fas fa-book-open"></i></div><h3>Lesson Planning & Curriculum</h3><p>Experienced in developing comprehensive lesson plans and educational materials. Successfully participated in curriculum development to enhance learning outcomes.</p><div class="skill-tags"><span>Material Creation</span><span>Curriculum Dev</span><span>Assessment</span></div></div>
+            <div class="skill-card"><div class="skill-icon"><i class="fas fa-comments"></i></div><h3>Communication & Interpersonal</h3><p>Possess strong communication skills to effectively interact with students, parents, and fellow faculty members. Dedicated to fostering a supportive school community.</p><div class="skill-tags"><span>Public Speaking</span><span>Teamwork</span><span>Parent Relations</span></div></div>
+            <div class="skill-card"><div class="skill-icon"><i class="fas fa-laptop-file"></i></div><h3>Educational Resources</h3><p>Proficient in creating and sourcing modern educational materials and resources to make Kiswahili and History lessons more interactive and relatable.</p><div class="skill-tags"><span>Resource Creation</span><span>Interactive Learning</span></div></div>
+            <div class="skill-card"><div class="skill-icon"><i class="fas fa-brain"></i></div><h3>Learning Strategies</h3><p>Adept at developing targeted classroom strategies to improve student comprehension and academic performance across various grade levels.</p><div class="skill-tags"><span>Comprehension</span><span>Strategy Dev</span><span>Student Support</span></div></div>
+        </div>
+    </section>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charity Gathoni | Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b111e;      
+            --text-main: #ffffff;     
+            --text-muted: #a0aab2;
+            --neon-green: #00ff55;    
+            --cyan-btn: #00e5ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === NAVIGATION BAR === */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--text-main);
+        }
+
+        nav { display: flex; gap: 30px; }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a.active, nav a:hover { color: var(--neon-green); }
+
+        /* === HERO SECTION === */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 8%;
+            flex: 1;
+            min-height: calc(100vh - 100px);
+        }
+
+        .hero-text { max-width: 55%; }
+
+        .hero-text h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            color: var(--neon-green);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 2.2rem;
+        }
+
+        #looping-text {
+            color: var(--neon-green);
+            display: inline-block;
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        #looping-text.fade-out {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .hero-text p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            font-size: 1rem;
+            max-width: 90%;
+        }
+
+        /* === BUTTONS & SOCIAL ICONS === */
+        .action-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cv {
+            background-color: var(--cyan-btn);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .btn-cv:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.4);
+        }
+
+        .btn-cert {
+            background-color: transparent;
+            color: var(--neon-green);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid var(--neon-green);
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-cert:hover {
+            background-color: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 255, 85, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .social-icons { display: flex; gap: 15px; margin-left: 10px; }
+
+        .social-icons a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--neon-green);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        /* === PROFILE IMAGE + LOOPING DOTTED CIRCULAR OUTLINE === */
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 45%;
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 450px;
+            height: 450px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-container {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            border: 4px solid var(--neon-green);
+            box-shadow: 0 0 20px var(--neon-green), 0 0 40px rgba(0, 255, 85, 0.35);
+            overflow: hidden;
+            background-color: #1a2235;
+            z-index: 2;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Rotating Dotted Ring */
+        .ring-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 3;
+            pointer-events: none;
+            animation: spinDots 14s linear infinite;
+            filter: drop-shadow(0 0 8px var(--neon-green));
+        }
+
+        /* Outer Looping Arc */
+        .ring-loop {
+            position: absolute;
+            width: 112%;
+            height: 112%;
+            top: -6%;
+            left: -6%;
+            z-index: 1;
+            pointer-events: none;
+            animation: spinLoop 9s linear infinite reverse;
+            filter: drop-shadow(0 0 10px var(--cyan-btn));
+        }
+
+        @keyframes spinDots {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinLoop {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 968px) {
+            .hamburger { display: block; }
+
+            nav {
+                position: absolute;
+                top: 85px;
+                left: -100%;
+                flex-direction: column;
+                background-color: #0f172a;
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+                gap: 20px;
+                transition: 0.4s ease;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.5);
+                z-index: 99;
+            }
+
+            nav.active { left: 0; }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 20px;
+                gap: 40px;
+                min-height: auto;
+            }
+
+            .hero-text {
+                max-width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-text h1 { font-size: 3rem; }
+            .hero-text h2 { justify-content: center; }
+            .hero-text p { margin: 0 auto 30px auto; }
+            .action-row { justify-content: center; }
+            .hero-image { max-width: 100%; }
+
+            .image-wrapper {
+                width: 310px;
+                height: 310px;
+            }
+
+            .image-container {
+                width: 260px;
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <a href="index.html" class="logo">Portfolio.</a>
+        <div class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav id="nav-menu">
+            <a href="index.html" class="active">Home</a>
+            <a href="about.html">About & Projects</a>
+            <a href="services.html">Services</a>
+            <a href="skills.html">Skills & References</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <!-- Left Side: Text Content -->
+        <div class="hero-text">
+            <h1>CHARITY<br>GATHONI</h1>
+            <h2>I'm a <span id="looping-text">Kiswahili Teacher</span></h2>
+            <p>Welcome to my portfolio. I am a dedicated and skilled Kiswahili teacher with extensive experience in teaching Kiswahili and History, seeking to contribute to a dynamic school environment and support student growth.</p>
+            
+            <div class="action-row">
+                <a href="certificate.html" target="_blank" class="btn-cert">
+                    <i class="fas fa-award"></i> Certificate
+                </a>
+                <a href="cv.html" target="_blank" class="btn-cv">View CV</a>
+                
+                <div class="social-icons">
+                    <!-- Phone Call -->
+                    <a href="tel:0706420899" title="Call Me: 0706-420-899">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                    <!-- Email -->
+                    <a href="mailto:gathonicharity604@gmail.com" title="Email Me">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <!-- WhatsApp Web / App -->
+                    <a href="https://wa.me/254706420899" target="_blank" rel="noopener noreferrer" title="WhatsApp Me: 0706-420-899">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Profile Picture with Looping Dotted Circular Outline -->
+        <div class="hero-image">
+            <div class="image-wrapper">
+                
+                <!-- Outer Cyan Loop Arc -->
+                <svg class="ring-loop" viewBox="0 0 100 100">
+                    <circle 
+                        cx="50" cy="50" r="47" 
+                        fill="none" 
+                        stroke="#00e5ff" 
+                        stroke-width="0.7" 
+                        stroke-linecap="round"
+                        stroke-dasharray="75 220"
+                        opacity="0.75"
+                    />
+                </svg>
+
+                <!-- Profile Image -->
+                <div class="image-container">
+                    <img src="images/profile.jpg" alt="Charity Gathoni">
+                </div>
+
+                <!-- Continuous Dotted Neon Ring -->
+                <svg class="ring-dots" viewBox="0 0 100 100">
+                    <circle 
+                        cx="50" cy="50" r="48" 
+                        fill="none" 
+                        stroke="#00ff55" 
+                        stroke-width="1.4" 
+                        stroke-linecap="round"
+                        stroke-dasharray="0.1 3.8"
+                    />
+                </svg>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT: Hamburger + 3-Second Looping Titles -->
+    <script>
+        // 1. Hamburger menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+
+        // 2. Loop through 2 subjects + 3 qualities every 3 seconds
+        const loopingText = document.getElementById('looping-text');
+
+        const titles = [
+            "Kiswahili Teacher",      // Subject 1
+            "History Teacher",        // Subject 2
+            "Curriculum Developer",   // Quality 1
+            "Classroom Manager",      // Quality 2
+            "Student Mentor"          // Quality 3
+        ];
+
+        let currentIndex = 0;
+
+        setInterval(() => {
+            loopingText.classList.add('fade-out');
+
+            setTimeout(() => {
+                currentIndex = (currentIndex + 1) % titles.length;
+                loopingText.textContent = titles[currentIndex];
+                loopingText.classList.remove('fade-out');
+            }, 400);
+
+        }, 3000);
+    </script>
+</body>
+</html>
