@@ -60,10 +60,7 @@
             color: var(--text-main);
         }
 
-        nav {
-            display: flex;
-            gap: 30px;
-        }
+        nav { display: flex; gap: 30px; }
 
         nav a {
             text-decoration: none;
@@ -73,9 +70,7 @@
             transition: color 0.3s ease;
         }
 
-        nav a.active, nav a:hover {
-            color: var(--neon-green);
-        }
+        nav a.active, nav a:hover { color: var(--neon-green); }
 
         /* === GALLERY SECTION === */
         .gallery-section {
@@ -125,41 +120,82 @@
             background-color: var(--neon-green);
             color: #000;
             border-color: var(--neon-green);
-            box-shadow: 0 0 15px rgba(0, 255, 85, 0.4);
+            box-shadow: 0 0 15px rgba(0, 255, 85, 0.45);
+            transform: translateY(-2px);
         }
 
         /* === GALLERY GRID === */
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 26px;
+            max-width: 1100px;
+            margin: 0 auto;
         }
 
+        /* PORTRAIT-FRIENDLY CARD SO FULL FACE IS VISIBLE */
         .gallery-item {
             position: relative;
-            border-radius: 15px;
+            border-radius: 18px;
             overflow: hidden;
-            height: 280px;
+            aspect-ratio: 4 / 5;
             cursor: pointer;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.08);
             background: var(--card-bg);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.4s ease,
+                        box-shadow 0.4s ease;
+            opacity: 0;
+            animation: cardEntrance 0.7s ease forwards;
+        }
+
+        /* Staggered entrance for each card */
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.25s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.55s; }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(35px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
         .gallery-item:hover {
-            transform: translateY(-6px);
+            transform: translateY(-10px) scale(1.02);
             border-color: var(--neon-green);
-            box-shadow: 0 10px 25px rgba(0, 255, 85, 0.25);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6),
+                        0 0 25px rgba(0, 255, 85, 0.45);
+            animation: neonPulse 1.8s ease-in-out infinite;
         }
 
+        @keyframes neonPulse {
+            0%, 100% { box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 18px rgba(0,255,85,0.35); }
+            50% { box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 35px rgba(0,255,85,0.75); }
+        }
+
+        /* IMAGE VISIBILITY + CONTINUOUS KEN BURNS ANIMATION */
         .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            object-position: center 30%;
+            transition: transform 0.6s ease;
+            animation: kenBurns 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes kenBurns {
+            from { transform: scale(1); }
+            to   { transform: scale(1.08); }
         }
 
         .gallery-item:hover img {
+            animation-play-state: paused;
             transform: scale(1.12);
         }
 
@@ -167,13 +203,13 @@
         .gallery-overlay {
             position: absolute;
             inset: 0;
-            background: linear-gradient(to top, rgba(11, 17, 30, 0.92) 15%, rgba(11, 17, 30, 0.35) 100%);
+            background: linear-gradient(to top, rgba(11, 17, 30, 0.94) 18%, rgba(11, 17, 30, 0.15) 100%);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            padding: 22px;
+            padding: 24px;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.35s ease;
         }
 
         .gallery-item:hover .gallery-overlay {
@@ -181,19 +217,19 @@
         }
 
         .gallery-overlay h3 {
-            font-size: 1.1rem;
+            font-size: 1.15rem;
             color: var(--text-main);
-            margin-bottom: 4px;
-            transform: translateY(12px);
-            transition: transform 0.3s ease;
+            margin-bottom: 5px;
+            transform: translateY(16px);
+            transition: transform 0.35s ease;
         }
 
         .gallery-overlay p {
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             color: var(--neon-green);
             font-weight: 600;
-            transform: translateY(12px);
-            transition: transform 0.3s ease 0.05s;
+            transform: translateY(16px);
+            transition: transform 0.35s ease 0.06s;
         }
 
         .gallery-item:hover .gallery-overlay h3,
@@ -205,33 +241,33 @@
             position: absolute;
             top: 18px;
             right: 18px;
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
-            background: rgba(0, 255, 85, 0.15);
+            background: rgba(0, 255, 85, 0.16);
             border: 1px solid var(--neon-green);
             color: var(--neon-green);
             display: flex;
             justify-content: center;
             align-items: center;
             font-size: 1rem;
-            transform: scale(0.8);
-            transition: all 0.3s ease;
+            transform: scale(0.75) rotate(-30deg);
+            transition: all 0.35s ease;
         }
 
         .gallery-item:hover .zoom-icon {
-            transform: scale(1);
+            transform: scale(1) rotate(0deg);
             background: var(--neon-green);
             color: #000;
-            box-shadow: 0 0 12px var(--neon-green);
+            box-shadow: 0 0 15px var(--neon-green);
         }
 
         /* === LIGHTBOX MODAL === */
         .lightbox {
             position: fixed;
             inset: 0;
-            background: rgba(5, 8, 15, 0.92);
-            backdrop-filter: blur(6px);
+            background: rgba(5, 8, 15, 0.94);
+            backdrop-filter: blur(8px);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -240,7 +276,7 @@
             z-index: 999;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.35s ease;
         }
 
         .lightbox.active {
@@ -250,17 +286,23 @@
 
         .lightbox img {
             max-width: 90%;
-            max-height: 75vh;
-            border-radius: 12px;
+            max-height: 78vh;
+            border-radius: 14px;
             border: 3px solid var(--neon-green);
-            box-shadow: 0 0 35px rgba(0, 255, 85, 0.35);
+            box-shadow: 0 0 40px rgba(0, 255, 85, 0.4);
             object-fit: contain;
+            transform: scale(0.88);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .lightbox.active img {
+            transform: scale(1);
         }
 
         .lightbox-caption {
-            margin-top: 16px;
+            margin-top: 18px;
             color: var(--text-main);
-            font-size: 1rem;
+            font-size: 1.05rem;
             font-weight: 600;
             text-align: center;
         }
@@ -269,7 +311,7 @@
             position: absolute;
             top: 25px;
             right: 35px;
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: var(--text-main);
             cursor: pointer;
             transition: color 0.3s ease, transform 0.3s ease;
@@ -277,14 +319,12 @@
 
         .lightbox-close:hover {
             color: var(--neon-green);
-            transform: scale(1.15);
+            transform: scale(1.2) rotate(90deg);
         }
 
         /* === RESPONSIVE DESIGN === */
         @media (max-width: 968px) {
-            .hamburger {
-                display: block;
-            }
+            .hamburger { display: block; }
 
             nav {
                 position: absolute;
@@ -301,21 +341,12 @@
                 z-index: 99;
             }
 
-            nav.active {
-                left: 0;
-            }
+            nav.active { left: 0; }
 
-            .section-title {
-                font-size: 2rem;
-            }
-
-            .gallery-section {
-                padding: 20px 5% 50px 5%;
-            }
-
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
+            .section-title { font-size: 2rem; }
+            .gallery-section { padding: 20px 5% 50px 5%; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item { aspect-ratio: 4 / 5; }
         }
     </style>
 </head>
@@ -353,7 +384,7 @@
         <!-- Gallery Grid -->
         <div class="gallery-grid" id="galleryGrid">
 
-            <!-- Item 1 (uses images/gallery1.jpg) -->
+            <!-- Item 1 -->
             <div class="gallery-item" data-category="classroom" onclick="openLightbox('images/gallery1.jpg', 'Interactive Kiswahili Lesson')">
                 <img src="images/gallery1.jpg" alt="Classroom teaching">
                 <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
@@ -363,7 +394,7 @@
                 </div>
             </div>
 
-            <!-- Item 2 (uses images/gallery2.jpg) -->
+            <!-- Item 2 -->
             <div class="gallery-item" data-category="events" onclick="openLightbox('images/gallery2.jpg', 'School Academic Activity')">
                 <img src="images/gallery2.jpg" alt="Students learning">
                 <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
@@ -373,9 +404,9 @@
                 </div>
             </div>
 
-            <!-- Item 3 (uses images/gallery1.jpg) -->
+            <!-- Item 3 -->
             <div class="gallery-item" data-category="mentorship" onclick="openLightbox('images/gallery1.jpg', 'Guiding Student Comprehension')">
-                <img src="images/gallery1.jpg" alt="Student mentorship">
+                <img src="images/gathoni.jpg" alt="Student mentorship">
                 <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
                 <div class="gallery-overlay">
                     <h3>Guiding Student Comprehension</h3>
@@ -383,7 +414,7 @@
                 </div>
             </div>
 
-            <!-- Item 4 (uses images/gallery2.jpg) -->
+            <!-- Item 4 -->
             <div class="gallery-item" data-category="classroom" onclick="openLightbox('images/gallery2.jpg', 'Language & Culture Discussion')">
                 <img src="images/gallery2.jpg" alt="History and culture class">
                 <div class="zoom-icon"><i class="fas fa-search-plus"></i></div>
@@ -428,6 +459,10 @@
             items.forEach(item => {
                 if (category === 'all' || item.getAttribute('data-category') === category) {
                     item.style.display = 'block';
+                    // Re-trigger entrance animation
+                    item.style.animation = 'none';
+                    item.offsetHeight;
+                    item.style.animation = '';
                 } else {
                     item.style.display = 'none';
                 }
