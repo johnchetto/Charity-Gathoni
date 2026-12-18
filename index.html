@@ -54,12 +54,12 @@
             color: var(--text-main);
         }
 
-        nav { display: flex; gap: 30px; }
+        nav { display: flex; gap: 24px; }
 
         nav a {
             text-decoration: none;
             color: var(--text-main);
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             transition: color 0.3s ease;
         }
@@ -218,6 +218,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            object-position: top center;
         }
 
         /* Rotating Dotted Ring */
@@ -254,6 +255,102 @@
         @keyframes spinLoop {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
+        }
+
+        /* === FOOTER === */
+        footer {
+            margin-top: auto;
+            background: #080d17;
+            border-top: 2px solid rgba(0, 255, 85, 0.25);
+            padding: 45px 8% 25px 8%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto 35px auto;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.3s ease, padding-left 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-green);
+            padding-left: 5px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .footer-socials a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 255, 85, 0.5);
+            color: var(--neon-green);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            background-color: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 12px var(--neon-green);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         /* === RESPONSIVE DESIGN === */
@@ -308,6 +405,12 @@
                 height: 260px;
             }
         }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 25px; }
+            .footer-brand p { margin: 0 auto; }
+            .footer-socials { justify-content: center; }
+        }
     </style>
 </head>
 <body>
@@ -320,7 +423,8 @@
         </div>
         <nav id="nav-menu">
             <a href="index.html" class="active">Home</a>
-            <a href="about.html">About & Projects</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
             <a href="services.html">Services</a>
             <a href="skills.html">Skills & References</a>
             <a href="gallery.html">Gallery</a>
@@ -337,10 +441,10 @@
             <p>Welcome to my portfolio. I am a dedicated and skilled Kiswahili teacher with extensive experience in teaching Kiswahili and History, seeking to contribute to a dynamic school environment and support student growth.</p>
             
             <div class="action-row">
-                <a href="certificate.html" target="_blank" class="btn-cert">
+                <a href="certificate.html" class="btn-cert">
                     <i class="fas fa-award"></i> Certificate
                 </a>
-                <a href="cv.html" target="_blank" class="btn-cv">View CV</a>
+                <a href="cv.html" class="btn-cv">View CV</a>
                 
                 <div class="social-icons">
                     <!-- Phone Call -->
@@ -386,7 +490,7 @@
                     <circle 
                         cx="50" cy="50" r="48" 
                         fill="none" 
-                        stroke="#00ff55" a
+                        stroke="#00ff55" 
                         stroke-width="1.4" 
                         stroke-linecap="round"
                         stroke-dasharray="0.1 3.8"
@@ -396,6 +500,45 @@
             </div>
         </div>
     </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Charity Gathoni.</h3>
+                <p>Dedicated Kiswahili & History educator committed to inspiring student growth, cultural awareness, and academic excellence.</p>
+                <div class="footer-socials">
+                    <a href="tel:0706420899" title="Call"><i class="fas fa-phone"></i></a>
+                    <a href="mailto:gathonicharity604@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://wa.me/254706420899" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="services.html">Services</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="skills.html">Skills & References</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="cv.html">View CV</a></li>
+                    <li><a href="certificate.html">Certificate</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Charity Gathoni Kabugi. All Rights Reserved.</p>
+        </div>
+    </footer>
 
     <!-- JAVASCRIPT: Hamburger + 3-Second Looping Titles -->
     <script>

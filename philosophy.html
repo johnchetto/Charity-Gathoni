@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teaching Philosophy | Charity Gathoni</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0b111e;
+            --text-main: #ffffff;
+            --text-muted: #a0aab2;
+            --neon-green: #00ff55;
+            --cyan-btn: #00e5ff;
+            --card-bg: #131c2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === NAVIGATION BAR === */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--text-main);
+        }
+
+        nav { display: flex; gap: 24px; }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a.active, nav a:hover { color: var(--neon-green); }
+
+        /* === PHILOSOPHY SECTION === */
+        .philosophy-section {
+            padding: 30px 8% 80px 8%;
+            flex: 1;
+            max-width: 1250px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            font-size: 1.05rem;
+        }
+
+        /* === QUOTE BANNER === */
+        .quote-banner {
+            background: linear-gradient(135deg, rgba(19, 28, 46, 0.95) 0%, rgba(11, 17, 30, 0.98) 100%);
+            border: 2px solid rgba(0, 255, 85, 0.35);
+            border-radius: 20px;
+            padding: 38px 34px;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(0, 255, 85, 0.12);
+        }
+
+        .quote-banner i {
+            font-size: 2rem;
+            color: var(--cyan-btn);
+            margin-bottom: 12px;
+            opacity: 0.85;
+        }
+
+        .quote-banner h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.85rem;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .quote-banner p {
+            color: #d1d5db;
+            font-size: 1.02rem;
+            line-height: 1.7;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* === PILLARS GRID === */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 26px;
+            margin-bottom: 50px;
+        }
+
+        .pillar-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            padding: 30px 26px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+            opacity: 0;
+            animation: cardFadeUp 0.65s ease forwards;
+        }
+
+        .pillar-card:nth-child(1) { animation-delay: 0.08s; }
+        .pillar-card:nth-child(2) { animation-delay: 0.18s; }
+        .pillar-card:nth-child(3) { animation-delay: 0.28s; }
+        .pillar-card:nth-child(4) { animation-delay: 0.38s; }
+
+        @keyframes cardFadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--neon-green), var(--cyan-btn));
+            opacity: 0.4;
+            transition: opacity 0.3s ease;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 255, 85, 0.55);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 255, 85, 0.18);
+        }
+
+        .pillar-card:hover::before { opacity: 1; }
+
+        .pillar-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: rgba(0, 255, 85, 0.1);
+            border: 1px solid rgba(0, 255, 85, 0.3);
+            color: var(--neon-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+            transition: 0.3s ease;
+        }
+
+        .pillar-card:hover .pillar-icon {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        .pillar-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .pillar-card p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            line-height: 1.68;
+        }
+
+        /* === CLASSROOM APPROACH BOX === */
+        .approach-box {
+            background: linear-gradient(135deg, #131c2e 0%, #0b111e 100%);
+            border: 1px solid rgba(0, 255, 85, 0.25);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+        }
+
+        .approach-box h3 {
+            font-size: 1.4rem;
+            color: var(--cyan-btn);
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .approach-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .approach-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #d1d5db;
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+
+        .approach-list li i {
+            color: var(--neon-green);
+            margin-top: 4px;
+        }
+
+        /* === CTA === */
+        .philosophy-cta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: rgba(19, 28, 46, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        .philosophy-cta h3 {
+            color: var(--neon-green);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .philosophy-cta p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cert {
+            background: transparent;
+            color: var(--neon-green);
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: 2px solid var(--neon-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-cert:hover {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 255, 85, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-cv {
+            background: var(--cyan-btn);
+            color: #000;
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: 0.3s;
+        }
+
+        .btn-cv:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.4);
+        }
+
+        /* === FOOTER === */
+        footer {
+            margin-top: auto;
+            background: #080d17;
+            border-top: 2px solid rgba(0, 255, 85, 0.25);
+            padding: 45px 8% 25px 8%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto 35px auto;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.3s ease, padding-left 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-green);
+            padding-left: 5px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .footer-socials a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 255, 85, 0.5);
+            color: var(--neon-green);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            background-color: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 12px var(--neon-green);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 968px) {
+            .hamburger { display: block; }
+
+            nav {
+                position: absolute;
+                top: 85px;
+                left: -100%;
+                flex-direction: column;
+                background-color: #0f172a;
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+                gap: 20px;
+                transition: 0.4s ease;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.5);
+                z-index: 99;
+            }
+
+            nav.active { left: 0; }
+            .section-title { font-size: 2rem; }
+            .philosophy-section { padding: 20px 5% 50px 5%; }
+            .quote-banner { padding: 28px 20px; }
+            .quote-banner h2 { font-size: 1.45rem; }
+            .approach-box { padding: 26px 20px; }
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 25px; }
+            .footer-brand p { margin: 0 auto; }
+            .footer-socials { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <a href="index.html" class="logo">Portfolio.</a>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="services.html">Services</a>
+            <a href="skills.html">Skills & References</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- PHILOSOPHY SECTION -->
+    <section class="philosophy-section">
+        <h2 class="section-title">Teaching Philosophy</h2>
+        <p class="section-subtitle">The principles and classroom approach that guide Charity Gathoni as an educator.</p>
+
+        <!-- Bilingual Quote Banner -->
+        <div class="quote-banner">
+            <i class="fas fa-quote-left"></i>
+            <h2>Kuelimisha ni Kuhuisha</h2>
+            <p>
+                “Education is awakening potential. My role as a Kiswahili and History teacher is to help learners find their voice, understand their heritage, and develop the confidence to think critically and communicate clearly.”
+            </p>
+        </div>
+
+        <!-- 4 Core Pillars -->
+        <div class="pillars-grid">
+
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-language"></i></div>
+                <h3>Language & Cultural Pride</h3>
+                <p>
+                    Kiswahili is more than an exam subject—it is a bridge to identity, unity, and expression. I make grammar, fasihi, and oral literature practical and relatable so learners speak and write with confidence.
+                </p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-landmark"></i></div>
+                <h3>Critical Historical Thinking</h3>
+                <p>
+                    History teaches us where we come from so we can navigate where we are going. I guide students to analyze events, question sources, and connect East African heritage to modern citizenship.
+                </p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <h3>Inclusive, Structured Classrooms</h3>
+                <p>
+                    A well-managed classroom is a safe space for curiosity. I combine clear expectations and discipline with empathy, group participation, and differentiated support for diverse learners.
+                </p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-icon"><i class="fas fa-seedling"></i></div>
+                <h3>Mentorship & Character Growth</h3>
+                <p>
+                    Education goes beyond grades. I mentor learners in confidence, integrity, and communication skills—preparing them to succeed inside the classroom and in life beyond school.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Classroom Approach -->
+        <div class="approach-box">
+            <h3><i class="fas fa-clipboard-check"></i> My Classroom Practice</h3>
+            <ul class="approach-list">
+                <li><i class="fas fa-check-circle"></i> Plan learner-centered lessons with clear objectives and interactive activities.</li>
+                <li><i class="fas fa-check-circle"></i> Use methali (proverbs), storytelling, timelines, and discussions to simplify complex topics.</li>
+                <li><i class="fas fa-check-circle"></i> Continuously assess understanding through guided questions, exercises, and feedback.</li>
+                <li><i class="fas fa-check-circle"></i> Create custom learning materials tailored to different grade levels and learner needs.</li>
+                <li><i class="fas fa-check-circle"></i> Collaborate with fellow teachers in curriculum development and school activities.</li>
+                <li><i class="fas fa-check-circle"></i> Support struggling learners with targeted comprehension and writing strategies.</li>
+            </ul>
+        </div>
+
+        <!-- CTA -->
+        <div class="philosophy-cta">
+            <div>
+                <h3>Want to see this philosophy in action?</h3>
+                <p>Explore my educational projects or reach out directly to discuss teaching opportunities.</p>
+            </div>
+            <div class="cta-buttons">
+                <a href="projects.html" class="btn-cert"><i class="fas fa-diagram-project"></i> View Projects</a>
+                <a href="contact.html" class="btn-cv">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Charity Gathoni.</h3>
+                <p>Dedicated Kiswahili & History educator committed to inspiring student growth, cultural awareness, and academic excellence.</p>
+                <div class="footer-socials">
+                    <a href="tel:0706420899" title="Call"><i class="fas fa-phone"></i></a>
+                    <a href="mailto:gathonicharity604@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://wa.me/254706420899" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="services.html">Services</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="philosophy.html">Teaching Philosophy</a></li>
+                    <li><a href="cv.html">View CV</a></li>
+                    <li><a href="certificate.html">Certificate</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Charity Gathoni Kabugi. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+    </script>
+</body>
+</html>

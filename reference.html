@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>References | Charity Gathoni</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #0b111e;
+            --text-main: #ffffff;
+            --text-muted: #a0aab2;
+            --neon-green: #00ff55;
+            --cyan-btn: #00e5ff;
+            --card-bg: #131c2e;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* === NAVIGATION BAR === */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 8%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--text-main);
+        }
+
+        nav { display: flex; gap: 24px; }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a.active, nav a:hover { color: var(--neon-green); }
+
+        /* === REFERENCES SECTION === */
+        .references-section {
+            padding: 30px 8% 80px 8%;
+            flex: 1;
+            max-width: 1250px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 50px;
+            font-size: 1.05rem;
+        }
+
+        .sub-heading {
+            font-size: 1.35rem;
+            color: var(--cyan-btn);
+            margin: 40px 0 22px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sub-heading i { color: var(--neon-green); }
+
+        /* Referee Cards Grid */
+        .referees-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 26px;
+        }
+
+        .referee-card {
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-top: 4px solid var(--neon-green);
+            border-radius: 16px;
+            padding: 28px;
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .referee-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(0, 255, 85, 0.55);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 85, 0.18);
+        }
+
+        .ref-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(0, 255, 85, 0.12);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+
+        .referee-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 4px;
+        }
+
+        .ref-role {
+            color: var(--neon-green);
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .ref-org {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+        }
+
+        .ref-note {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+            background: rgba(0, 255, 85, 0.06);
+            border: 1px solid rgba(0, 255, 85, 0.2);
+            padding: 9px 12px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ref-note i { color: var(--neon-green); }
+
+        /* Testimonials Grid */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 26px;
+            margin-top: 10px;
+        }
+
+        .testimonial-card {
+            background: linear-gradient(135deg, rgba(19, 28, 46, 0.9), rgba(11, 17, 30, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 28px;
+            position: relative;
+            transition: transform 0.35s ease, border-color 0.35s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 229, 255, 0.45);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        .quote-icon {
+            font-size: 1.8rem;
+            color: var(--cyan-btn);
+            opacity: 0.7;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-card p {
+            color: #d1d5db;
+            font-size: 0.94rem;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 18px;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--neon-green);
+            font-size: 0.92rem;
+        }
+
+        .testimonial-source {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* CTA Banner */
+        .references-cta {
+            margin-top: 50px;
+            background: linear-gradient(135deg, #131c2e 0%, #0b111e 100%);
+            border: 1px solid rgba(0, 255, 85, 0.25);
+            border-radius: 18px;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .references-cta h3 {
+            color: var(--neon-green);
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .references-cta p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        .cta-buttons { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        .btn-cert {
+            background: transparent;
+            color: var(--neon-green);
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: 2px solid var(--neon-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-cert:hover {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 255, 85, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-cv {
+            background: var(--cyan-btn);
+            color: #000;
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: 0.3s;
+        }
+
+        .btn-cv:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.4);
+        }
+
+        /* === FOOTER === */
+        footer {
+            margin-top: auto;
+            background: #080d17;
+            border-top: 2px solid rgba(0, 255, 85, 0.25);
+            padding: 45px 8% 25px 8%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto 35px auto;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            transition: color 0.3s ease, padding-left 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--neon-green);
+            padding-left: 5px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .footer-socials a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 255, 85, 0.5);
+            color: var(--neon-green);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-socials a:hover {
+            background-color: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 12px var(--neon-green);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 968px) {
+            .hamburger { display: block; }
+
+            nav {
+                position: absolute;
+                top: 85px;
+                left: -100%;
+                flex-direction: column;
+                background-color: #0f172a;
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+                gap: 20px;
+                transition: 0.4s ease;
+                box-shadow: 0 10px 15px rgba(0,0,0,0.5);
+                z-index: 99;
+            }
+
+            nav.active { left: 0; }
+            .section-title { font-size: 2rem; }
+            .references-section { padding: 20px 5% 50px 5%; }
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 25px; }
+            .footer-brand p { margin: 0 auto; }
+            .footer-socials { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <a href="index.html" class="logo">Portfolio.</a>
+        <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        <nav id="nav-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="services.html">Services</a>
+            <a href="references.html" class="active">Skills & References</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- REFERENCES SECTION -->
+    <section class="references-section">
+        <h2 class="section-title">References & Endorsements</h2>
+        <p class="section-subtitle">Professional referees and peer feedback reflecting Charity Gathoni's teaching competence.</p>
+
+        <!-- Referees -->
+        <h3 class="sub-heading"><i class="fas fa-user-tie"></i> Professional Referees</h3>
+        <div class="referees-grid">
+
+            <div class="referee-card">
+                <div class="ref-icon"><i class="fas fa-school"></i></div>
+                <h3>School Leadership</h3>
+                <p class="ref-role">Head Teacher / Principal</p>
+                <p class="ref-org">St. Gabriel School</p>
+                <div class="ref-note">
+                    <i class="fas fa-lock"></i> Contact details available upon request
+                </div>
+            </div>
+
+            <div class="referee-card">
+                <div class="ref-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <h3>Academic Supervisor</h3>
+                <p class="ref-role">Head of Department</p>
+                <p class="ref-org">Ronen's School</p>
+                <div class="ref-note">
+                    <i class="fas fa-lock"></i> Contact details available upon request
+                </div>
+            </div>
+
+            <div class="referee-card">
+                <div class="ref-icon"><i class="fas fa-university"></i></div>
+                <h3>University Mentor</h3>
+                <p class="ref-role">Lecturer, Education Faculty</p>
+                <p class="ref-org">Moi University</p>
+                <div class="ref-note">
+                    <i class="fas fa-lock"></i> Contact details available upon request
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Testimonials -->
+        <h3 class="sub-heading"><i class="fas fa-comments"></i> Professional Endorsements</h3>
+        <div class="testimonials-grid">
+
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p>
+                    Charity demonstrates exceptional mastery of Kiswahili grammar and literature. Her ability to simplify complex concepts and engage learners made a noticeable difference in student confidence.
+                </p>
+                <div class="testimonial-author">Curriculum Supervisor</div>
+                <div class="testimonial-source">St. Gabriel School (2020–2023)</div>
+            </div>
+
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p>
+                    She maintains a well-structured classroom while keeping lessons interactive and culturally enriching. Her dedication to student mentorship and material preparation is outstanding.
+                </p>
+                <div class="testimonial-author">Fellow Faculty Member</div>
+                <div class="testimonial-source">Ronen's School (2020)</div>
+            </div>
+
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p>
+                    A reliable, professional, and passionate educator. Charity blends Kiswahili and History instruction with strong communication skills that inspire learners to achieve their best.
+                </p>
+                <div class="testimonial-author">Teaching Practice Mentor</div>
+                <div class="testimonial-source">Moi University</div>
+            </div>
+
+        </div>
+
+        <!-- CTA -->
+        <div class="references-cta">
+            <div>
+                <h3>Need verified documents or contact details?</h3>
+                <p>View my CV and certificate, or reach out directly via the Contact page.</p>
+            </div>
+            <div class="cta-buttons">
+                <a href="certificate.html" class="btn-cert"><i class="fas fa-award"></i> Certificate</a>
+                <a href="cv.html" class="btn-cv">View CV</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>Charity Gathoni.</h3>
+                <p>Dedicated Kiswahili & History educator committed to inspiring student growth, cultural awareness, and academic excellence.</p>
+                <div class="footer-socials">
+                    <a href="tel:0706420899" title="Call"><i class="fas fa-phone"></i></a>
+                    <a href="mailto:gathonicharity604@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://wa.me/254706420899" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="services.html">Services</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="skills.html">Skills</a></li>
+                    <li><a href="references.html">References</a></li>
+                    <li><a href="cv.html">View CV</a></li>
+                    <li><a href="certificate.html">Certificate</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Charity Gathoni Kabugi. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            });
+        }
+    </script>
+</body>
+</html>
